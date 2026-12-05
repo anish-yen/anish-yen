@@ -62,11 +62,26 @@
 
 ## Open source contributions
 
-**[RQ](https://github.com/rq/rq/pull/2582) · Python / Redis · Merged**  
+**[RQ #2582](https://github.com/rq/rq/pull/2582) · Python / Redis · Merged**  
 Fixed worker startup crashes when Redis `CLIENT INFO` replies could not be parsed, using a `CLIENT LIST` fallback with regression coverage.
 
-**[Pika](https://github.com/pika/pika/pull/1844) · Python / RabbitMQ · Merged**  
+**[RQ #2595](https://github.com/rq/rq/pull/2595) · Python / Redis · Merged**  
+Made `Group.get_jobs()` and the `Result` classmethods honor the configured serializer, with regression coverage.
+
+**[RQ #2603](https://github.com/rq/rq/pull/2603) · Python / Redis · Merged**  
+Preserved subsecond enqueue times for rate-limited jobs so jobs due in the same second still run in order, with regression coverage.
+
+**[Pika #1844](https://github.com/pika/pika/pull/1844) · Python / RabbitMQ · Merged**  
 Fixed a connection initialization race that could strip TLS settings from shared parameters, with regression coverage.
+
+**[Pika #1846](https://github.com/pika/pika/pull/1846) · Python / RabbitMQ · Merged**  
+Made `SSLOptions` deep-copyable so connection parameters with TLS can be copied safely, with regression coverage.
+
+**[psycopg #1505](https://github.com/psycopg/psycopg/pull/1505) · Python / PostgreSQL · Merged**  
+Fixed JSON decoding to use the connection's encoding instead of assuming UTF8, with regression coverage.
+
+**[psycopg #1507](https://github.com/psycopg/psycopg/pull/1507) · Python / PostgreSQL · Merged**  
+Fixed pool workers swallowing `CancelledError`, which could hang a program during cancellation, with regression coverage.
 
 ## Selected work
 
